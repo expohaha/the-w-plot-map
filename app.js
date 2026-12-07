@@ -141,7 +141,7 @@ function select(id){
   $('pname').textContent=d.name;
   $('picon').src=d.ic.src;$('picon').alt=d.name+' icon';
   const ul=$('pbuilds');ul.textContent='';
-  (d.builds&&d.builds.length?d.builds:['Nothing listed yet']).forEach(b=>{const li=document.createElement('li');li.textContent=b;ul.appendChild(li)});
+  (d.builds&&d.builds.length?d.builds:['N/A']).forEach(b=>{const li=document.createElement('li');li.textContent=b;ul.appendChild(li)});
   /* Total time = this plot plus every plot above it, back to the top plot */
   const times=[...path].map(i=>by[i].time);
   const total=times.every(t=>typeof t==='number')?times.reduce((a,b)=>a+b,0):null;

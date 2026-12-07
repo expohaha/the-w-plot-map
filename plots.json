@@ -3,11 +3,9 @@
     "id": "plotkit",
     "icon": "icons/plotkit.png",
     "name": "Plotkit",
-    "builds": [
-      "Sample Crate"
-    ],
-    "time": 30,
-    "desc": "Placeholder. This is the root of the map."
+    "builds": [],
+    "time": 40,
+    "desc": "The root plot. Created with the multitool."
   },
   {
     "id": "misc",
@@ -16,7 +14,7 @@
     "name": "MiscPlot",
     "builds": [],
     "time": 20,
-    "desc": ""
+    "desc": "A plot that allows you to create items that don't fit in the other categories."
   },
   {
     "id": "lightmanu",
@@ -24,10 +22,10 @@
     "icon": "icons/lightmanu.png",
     "name": "LightManu",
     "builds": [
-      "Light Tool (1 FG, 10s)"
+      "Light Tool (1 FG)"
     ],
     "time": 5,
-    "desc": "Creates LightTools that emit light."
+    "desc": "Creates LightTools that emit light. LightTools can be shot to temporarily disable them."
   },
   {
     "id": "triplot",
@@ -35,12 +33,12 @@
     "icon": "icons/triplot.png",
     "name": "TriPlot",
     "builds": [
-      "Satchel Charge (10 FG, ?s)",
-      "Detonator (0 FG, ?s)",
-      "Defuser (0 FG, ?s)"
+      "Satchel Charge (10 FG)",
+      "Detonator (0 FG)",
+      "Defuser (0 FG)"
     ],
     "time": 100,
-    "desc": "Creates the Satchel Charge and associated tools (Detonator & Defuser)"
+    "desc": "Creates the Satchel Charge and associated tools (Detonator & Defuser). The Detonator defuses any satchel charges you've placed."
   },
   {
     "id": "figuranontank",
@@ -49,19 +47,16 @@
     "name": "Figuranon Tank",
     "builds": [],
     "time": 150,
-    "desc": "Stores Figuranon from Accumulators."
+    "desc": "Stores Figuranon from Accumulators. Can store up to 200 Figuranon. Multiple accumulators can be linked to one tank."
   },
   {
     "id": "ammo",
     "parent": "plotkit",
     "icon": "icons/ammunition.png",
     "name": "Ammunition",
-    "builds": [
-      "Sample Shell",
-      "Sample Cartridge"
-    ],
+    "builds": [],
     "time": 30,
-    "desc": "Placeholder description for Ammunition."
+    "desc": "A plot that allows you to create ammunition for your weaponry."
   },
   {
     "id": "rifleammo",
@@ -69,9 +64,290 @@
     "icon": "icons/rifleammo.png",
     "name": "Rifle Ammo",
     "builds": [
-      "RifleAmmo (20 per box)"
+      "RifleAmmo"
     ],
     "time": 5,
     "desc": "Contains a maximum of 40 rifle bullets."
+  },
+  {
+    "id": "heavypistolammo",
+    "parent": "ammo",
+    "icon": "icons/heavypistolammo.png",
+    "name": "Heavy Pistol Ammo",
+    "builds": [
+      "HeavyPistolAmmo"
+    ],
+    "time": 5,
+    "desc": "Contains a maximum of 40 heavy pistol bullets."
+  },
+  {
+    "id": "pistolammo",
+    "parent": "ammo",
+    "icon": "icons/pistolammo.png",
+    "name": "Pistol Ammo",
+    "builds": ["PistolAmmo"],
+    "time": 5,
+    "desc": "Contains a maximum of 40 pistol bullets."
+  },
+  {
+    "id": "lightrifleammo",
+    "parent": "ammo",
+    "icon": "icons/lightrifleammo.png",
+    "name": "Light Rifle Ammo",
+    "builds": ["LightRifleAmmo"],
+    "time": 5,
+    "desc": "Contains a maximum of 40 light rifle bullets."
+  },
+  {
+    "id": "buckshotammo",
+    "parent": "ammo",
+    "icon": "icons/buckshotammo.png",
+    "name": "Buckshot Ammo",
+    "builds": ["BuckshotAmmo"],
+    "time": 5,
+    "desc": "Contains a maximum of 40 buckshot shells."
+  },
+  {
+    "id": "armament",
+    "parent": "plotkit",
+    "icon": "icons/armament.png",
+    "name": "Armament",
+    "builds": [],
+    "time": 60,
+    "desc": "A plot that allows you to create equipment."
+  },
+  {
+    "id": "armorpath",
+    "parent": "armament",
+    "icon": "icons/armorpath.png",
+    "name": "ArmorPath",
+    "builds": [],
+    "time": 5,
+    "desc": "Allows you to create both vest tiers (and later helmets)"
+  },
+  {
+    "id": "t1vestplot",
+    "parent": "armorpath",
+    "icon": "icons/t1vestplot.png",
+    "name": "T1VestPlot",
+    "builds": ["T1 Vest (1 FG)"],
+    "time": 5,
+    "desc": "Creates the T1 Vest."
+  },
+  {
+    "id": "t1helmetplot",
+    "parent": "t1vestplot",
+    "icon": "icons/t1helmetplot.png",
+    "name": "T1HelmetPlot",
+    "builds": ["T1 Helmet (1 FG)"],
+    "time": 120,
+    "desc": "Creates the T1 Helmet."
+  },
+  {
+    "id": "t2vestplot",
+    "parent": "armorpath",
+    "icon": "icons/t2vestplot.png",
+    "name": "T2VestPlot",
+    "builds": ["T2 Vest (6 FG)"],
+    "time": 15,
+    "desc": "Creates the T2 Vest."
+  },
+  {
+    "id": "t2helmetplot",
+    "parent": "t2vestplot",
+    "icon": "icons/t2helmetplot.png",
+    "name": "T2HelmetPlot",
+    "builds": ["T2 Helmet (5 FG)"],
+    "time": 120,
+    "desc": "Creates the T2 Helmet."
+  },
+  {
+    "id": "mechanics",
+    "parent": "armament",
+    "icon": "icons/mechanics.png",
+    "name": "Mechanics",
+    "builds": [],
+    "time": 60,
+    "desc": "Provides paths to various technology."
+  },
+  {
+    "id": "jammermanu",
+    "parent": "mechanics",
+    "icon": "icons/jammermanu.png",
+    "name": "JammerManu",
+    "builds": ["Jammer (10 FG)"],
+    "time": 45,
+    "desc": "Creates the placeable Jammer that blocks Recon Drones from getting in proximity. Drones cannot be enabled in radius of jammers, and drones that enter proximity are destroyed."
+  },
+  {
+    "id": "dronemanu",
+    "parent": "mechanics",
+    "icon": "icons/dronemanu.png",
+    "name": "DroneManu",
+    "builds": ["Recon Drone (7 FG)"],
+    "time": 160,
+    "desc": "Creates the Recon Drone. The Recon Drone has limited battery and cannot go too far from the user. The battery and signal strength of the drone can be seen on the left when using the drone."
+  },
+  {
+    "id": "vehicle",
+    "parent": "mechanics",
+    "icon": "icons/vehicle.png",
+    "name": "Vehicle",
+    "builds": [],
+    "time": 30,
+    "desc": "Creates a vehicle with 2 seats (driver & passenger)."
+  },
+  {
+    "id": "breachcharge",
+    "parent": "armament",
+    "icon": "icons/breachcharge.png",
+    "name": "Breach Charge",
+    "builds": ["Breach Charge (20 FG)"],
+    "time": 5,
+    "desc": "Creates the Breach Charge. Breach Charges are highly effective on buildings (plots & walls). Breach Charges detonate 10 seconds after placement."
+  },
+  {
+    "id": "shotgunmanu",
+    "parent": "armament",
+    "icon": "icons/shotgunmanu.png",
+    "name": "Shotgun Manufacturer",
+    "builds": ["LightShotgun (1 FG)"],
+    "time": 5,
+    "desc": "Creates the Light Shotgun."
+  },
+  {
+    "id": "tacticalshotgunmanu",
+    "parent": "shotgunmanu",
+    "icon": "icons/tacticalshotgunmanu.png",
+    "name": "Tactical Shotgun Manufacturer",
+    "builds": ["TacticalShotgun (3 FG)"],
+    "time": 60,
+    "desc": "Creates the Tactical Shotgun."
+  },
+  {
+    "id": "pistolcarbinemanu",
+    "parent": "armament",
+    "icon": "icons/pistolcarbinemanu.png",
+    "name": "Pistol Carbine Manufacturer",
+    "builds": ["PistolCarbine"],
+    "time": 5,
+    "desc": "Creates the Pistol Carbine."
+  },
+  {
+    "id": "combatriflemanu",
+    "parent": "pistolcarbinemanu",
+    "icon": "icons/combatriflemanu.png",
+    "name": "Combat Rifle Manufacturer",
+    "builds": ["CombatRifle (2 FG)"],
+    "time": 60,
+    "desc": "Creates the Combat Rifle."
+  },
+  {
+    "id": "lswmanu",
+    "parent": "combatriflemanu",
+    "icon": "icons/lswmanu.png",
+    "name": "LSW Manufacturer",
+    "builds": ["LSW (6 FG)"],
+    "time": 180,
+    "desc": "Creates the LSW."
+  },
+  {
+    "id": "smgmanu",
+    "parent": "pistolcarbinemanu",
+    "icon": "icons/smgmanu.png",
+    "name": "SMG Manufacturer",
+    "builds": ["SMG (1 FG)"],
+    "time": 60,
+    "desc": "Creates the SMG."
+  },
+  {
+    "id": "burstcarbinemanu",
+    "parent": "smgmanu",
+    "icon": "icons/burstcarbinemanu.png",
+    "name": "Burst Carbine Manufacturer",
+    "builds": ["BurstCarbine (3 FG)"],
+    "time": 145,
+    "desc": "Creates the Burst Carbine."
+  },
+  {
+    "id": "assaultcarbinemanu",
+    "parent": "smgmanu",
+    "icon": "icons/assaultcarbinemanu.png",
+    "name": "Assault Carbine Manufacturer",
+    "builds": ["AssaultCarbine (3 FG)"],
+    "time": 120,
+    "desc": "Creates the Assault Carbine."
+  },
+  {
+    "id": "revolvermanu",
+    "parent": "pistolcarbinemanu",
+    "icon": "icons/revolvermanu.png",
+    "name": "Revolver Manufacturer",
+    "builds": ["Revolver (1 FG)"],
+    "time": 60,
+    "desc": "Creates the Revolver."
+  },
+  {
+    "id": "heavysmgmanu",
+    "parent": "revolvermanu",
+    "icon": "icons/heavysmgmanu.png",
+    "name": "Heavy SMG Manufacturer",
+    "builds": ["HSMG (3 FG)"],
+    "time": 60,
+    "desc": "Creates the Heavy SMG."
+  },
+  {
+    "id": "leveractionmanu",
+    "parent": "revolvermanu",
+    "icon": "icons/leveractionmanu.png",
+    "name": "Lever Action Manufacturer",
+    "builds": ["LeverAction (3 FG)"],
+    "time": 120,
+    "desc": "Creates the Lever Action."
+  },
+  {
+    "id": "fortification",
+    "parent": "plotkit",
+    "icon": "icons/fortification.png",
+    "name": "Fortification",
+    "builds": [],
+    "time": 40,
+    "desc": "A plot that allows you to create various plots centered around base building."
+  },
+  {
+    "id": "gunrack",
+    "parent": "fortification",
+    "icon": "icons/gunrack.png",
+    "name": "Gun Rack",
+    "builds": [],
+    "time": 30,
+    "desc": "Stores up to 3 guns. Interact to store current gun, click on a case(?) to take it out. I'm not sure how it decides which weapon is displayed on the text."
+  },
+  {
+    "id": "reconstructor",
+    "parent": "fortification",
+    "icon": "icons/reconstructor.png",
+    "name": "Reconstructor",
+    "builds": [],
+    "time": 50,
+    "desc": "Creates the Reconstructor. The Reconstructor allows anyone who claims it to respawn there. The color of the group the player is currently in is displayed on the Reconstructor."
+  },
+  {
+    "id": "buildingblocks",
+    "parent": "fortification",
+    "icon": "icons/buildingblocks.png",
+    "name": "BuildingBlocks",
+    "builds": [],
+    "time": 5,
+    "desc": "Allows you to refill the Multitool's barricade count. The barricade count is used when the Shovel and Hammer are equipped via the Multitool."
+  },
+  {
+    "id": "accumulator",
+    "parent": "fortification",
+    "icon": "icons/accumulator.png",
+    "name": "Atmospheric Figuranon Accumulator",
+    "builds": [],
+    "time": 120,
+    "desc": "Slowly gains Figuranon from the atmosphere at a certain rate. The rate is based on how close to a rift the Accumulator is, up to 5 seconds for each Figuranon."
   }
 ]
