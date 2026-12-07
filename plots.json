@@ -1,0 +1,124 @@
+[
+  {
+    "id": "plotkit",
+    "icon": "icons/plotkit.png",
+    "name": "Plotkit",
+    "builds": [
+      "Sample Crate"
+    ],
+    "desc": "Placeholder. This is the root of the map."
+  },
+  {
+    "id": "misc",
+    "parent": "plotkit",
+    "icon": "icons/misc.png",
+    "name": "MiscPlot",
+    "builds": [
+      "Sample Crate",
+      "Sample Barrel"
+    ],
+    "desc": "Placeholder description for MiscPlot."
+  },
+  {
+    "id": "misc1",
+    "parent": "misc",
+    "name": "Sample M1",
+    "builds": [
+      "Sample Barrel"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "ammo",
+    "parent": "plotkit",
+    "name": "Ammunition",
+    "builds": [
+      "Sample Shell",
+      "Sample Cartridge"
+    ],
+    "desc": "Placeholder description for Ammunition."
+  },
+  {
+    "id": "ammo1",
+    "parent": "ammo",
+    "name": "Sample A1",
+    "builds": [
+      "Sample Shell"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "ammo1a",
+    "parent": "ammo1",
+    "name": "Sample A1a",
+    "builds": [
+      "Sample Cartridge"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "ammo1b",
+    "parent": "ammo1",
+    "name": "Sample A1b",
+    "builds": [
+      "Sample Rocket"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "ammo2",
+    "parent": "ammo",
+    "name": "Sample A2",
+    "builds": [
+      "Sample Rocket",
+      "Sample Shell"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "fort",
+    "parent": "plotkit",
+    "name": "Fortification",
+    "builds": [
+      "Sample Wall"
+    ],
+    "desc": "Placeholder description for Fortification."
+  },
+  {
+    "id": "fort1",
+    "parent": "fort",
+    "name": "Sample F1",
+    "builds": [
+      "Sample Wall",
+      "Sample Gate"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "fort1a",
+    "parent": "fort1",
+    "name": "Sample F1a",
+    "builds": [
+      "Sample Gate"
+    ],
+    "desc": "Sample plot for testing the layout."
+  },
+  {
+    "id": "fort1a1",
+    "parent": "fort1a",
+    "name": "Sample F1a1",
+    "builds": [
+      "Sample Tower"
+    ],
+    "desc": "Sample plot for testing a deeper layer."
+  },
+  {
+    "id": "fort2",
+    "parent": "fort",
+    "name": "Sample F2",
+    "builds": [
+      "Sample Tower"
+    ],
+    "desc": "Sample plot for testing the layout."
+  }
+]
