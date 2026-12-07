@@ -249,7 +249,7 @@
     "name": "LSW Manufacturer",
     "builds": ["LSW (6 FG)"],
     "time": 180,
-    "desc": "Creates the LSW."
+    "desc": "Creates the LSW (Light Support Weapon)."
   },
   {
     "id": "smgmanu",
