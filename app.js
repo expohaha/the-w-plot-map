@@ -61,8 +61,16 @@ const stage=$('stage'),world=$('world'),view={x:0,y:0,k:1};
 function apply(){
   world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;
   stage.style.backgroundSize=`${32*view.k}px ${32*view.k}px`;
-  stage.style.backgroundPosition=`${view.x}px ${view.y}px`;
+  grid();
 }
+/* Slow drift of the background grid to the right. The offset is counted in grid cells (.25 per second), so it stays consistent while zooming. */
+let drift=0,last=null;
+function grid(){stage.style.backgroundPosition=`${view.x+drift*32*view.k}px ${view.y}px`}
+function tick(t){
+  if(last!==null){drift=(drift+Math.min(t-last,100)/1000*.25)%1;grid()}
+  last=t;requestAnimationFrame(tick);
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(tick);
 function zoomAt(cx,cy,f){
   const r=stage.getBoundingClientRect(),mx=cx-r.left,my=cy-r.top;
   const k=Math.min(2.5,Math.max(.15,view.k*f)),s=k/view.k;
