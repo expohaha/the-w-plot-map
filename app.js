@@ -17,8 +17,8 @@ const loaded={};
 const loadIcon=src=>loaded[src]||(loaded[src]=new Promise(res=>{const i=new Image();i.onload=()=>res({src,w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>res(null);i.src=src}));
 const fallback=(await loadIcon(PLACEHOLDER))||{src:PLACEHOLDER,w:1,h:1};
 await Promise.all(DATA.map(async d=>{d.ic=(await loadIcon(d.icon||PLACEHOLDER))||fallback}));
-const MODES={compact:{R:46,GX:30,GY:110},regular:{R:80,GX:36,GY:210}};
-let mode='compact',R=46,sel=null,term='';
+const MODES={regular:{R:80,GX:36,GY:210},compact:{R:46,GX:30,GY:110}};
+let mode='regular',R=46,sel=null,term='';
 const by={},kids={};
 DATA.forEach(d=>{by[d.id]=d;kids[d.id]=[]});
 DATA.forEach(d=>{if(d.parent)kids[d.parent].push(d.id)});
@@ -114,6 +114,13 @@ stage.addEventListener('pointercancel',end);
 stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015));apply()},{passive:false});
 
 /* Selection and info panel */
+/* Seconds to a readable duration, e.g. 165 becomes "2m 45s" */
+function fmt(s){
+  if(typeof s!=='number')return 'Unknown';
+  if(s<=0)return '0s';
+  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=Math.round(s%60);
+  return [h&&h+'h',m&&m+'m',r&&r+'s'].filter(Boolean).join(' ');
+}
 function paint(){
   const path=new Set();
   for(let n=sel&&by[sel];n;n=by[n.parent])path.add(n.id);
@@ -132,8 +139,13 @@ function select(id){
   const d=by[id];
   $('crumb').textContent=[...path].reverse().map(i=>by[i].name).join(' › ');
   $('pname').textContent=d.name;
+  $('picon').src=d.ic.src;$('picon').alt=d.name+' icon';
   const ul=$('pbuilds');ul.textContent='';
   (d.builds&&d.builds.length?d.builds:['Nothing listed yet']).forEach(b=>{const li=document.createElement('li');li.textContent=b;ul.appendChild(li)});
+  /* Total time = this plot plus every plot above it, back to the top plot */
+  const times=[...path].map(i=>by[i].time);
+  const total=times.every(t=>typeof t==='number')?times.reduce((a,b)=>a+b,0):null;
+  $('ptime').textContent=fmt(d.time)+(total===null||path.size===1?'':' ('+fmt(total)+' total)');
   $('pdesc').textContent=d.desc||'No description yet.';
 }
 $('close').addEventListener('click',()=>select(null));

@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>W Plot Map</title>
+<title>The W Plot Map</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="stage"><svg id="svg" role="img" aria-label="Plot map"><g id="world"><g id="edges"></g><g id="nodes"></g></g></svg></div>
 <div id="err" hidden></div>
 <div id="bar">
-<span class="brand">W Plot Map</span>
+<span class="brand">The W Plot Map</span>
 <div class="sw"><input id="q" type="search" placeholder="Search plots and items" aria-label="Search plots and items" autocomplete="off"><div id="res" hidden></div></div>
-<div class="seg"><button id="mCompact" aria-pressed="true">Compact</button><button id="mRegular" aria-pressed="false">Regular</button></div>
+<div class="seg"><button id="mRegular" aria-pressed="true">Regular</button><button id="mCompact" aria-pressed="false">Compact</button></div>
 <button id="fit">Fit view</button>
 </div>
 <div id="hint">Drag to pan, scroll or pinch to zoom, click a plot for details</div>
 <aside id="panel" aria-live="polite">
 <button id="close" aria-label="Close details">×</button>
 <div id="crumb"></div>
+<img id="picon" alt="">
 <h2 id="pname"></h2>
 <h3>Can build</h3><ul id="pbuilds"></ul>
+<h3>Build time</h3><p id="ptime"></p>
 <h3>Description</h3><p id="pdesc"></p>
 </aside>
 

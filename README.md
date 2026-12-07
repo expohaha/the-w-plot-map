@@ -19,6 +19,7 @@ Each entry in `plots.json` is one plot:
   "icon": "icons/ammo1a.png",
   "name": "Sample A1a",
   "builds": ["Sample Cartridge"],
+  "time": 60,
   "desc": "Placeholder description."
 }
 ```
@@ -28,6 +29,7 @@ Each entry in `plots.json` is one plot:
 - `icon`: path to an image. Optional: plots without one use `icons/placeholder.png`
 - `name`: the name shown on the map
 - `builds`: the items this plot can build
+- `time`: seconds it takes to build this plot. The info panel shows it, plus the running total from the top plot
 - `desc`: the description shown in the info panel
 
 To move a plot, change its `parent`. The map layout updates itself.
